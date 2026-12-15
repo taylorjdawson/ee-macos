@@ -143,9 +143,11 @@ def compare_metadata(a, b, db):
     if left != expected or names != {c['mangled'] for c in db['classes']}:
         raise ValueError("Class scan disagrees with pinned base DB")
     shared = left.keys() & right.keys()
+    changes = Counter(right[k] - left[k] for k in shared if left[k] != right[k])
     return dict(base=first, target=second, shared_types=len(names & other),
                 shared_tables=len(shared),
-                changed_lengths=sum(left[k] != right[k] for k in shared))
+                changed_lengths=sum(changes.values()),
+                slot_count_deltas=dict(sorted(changes.items())))
 
 
 def fields_for(decoder, image, start, body):
@@ -211,6 +213,36 @@ def candidates(target, body, fields):
             yield target.start + s, level
 
 
+def review_calls(decoder, image, edges, unique, records):
+    """Compare the predicted and observed target spans for inconsistent calls."""
+    db = {int(r['va'], 16): r for r in records}
+    checked = [(caller, src, dst) for caller, src, dst in edges if src in unique]
+    disagreements = [(c, t, d) for c, t, d in checked if unique[t] != d]
+    support = Counter(t for _, t, d in checked if unique[t] == d)
+    results = []
+
+    def mnemonics(address, size):
+        pos = address - image.start
+        if pos < 0 or pos + size > len(image.code):
+            return None
+        ops = list(decoder.disasm_lite(image.code[pos:pos+size], 0))
+        if sum(op[1] for op in ops) != size:
+            return None
+        return [op[2] for op in ops]
+
+    for caller, src, dst in disagreements:
+        size = db[src]['size']
+        predicted = mnemonics(unique[src], size)
+        observed = mnemonics(dst, size)
+        # A changed function can end earlier or later than the base-sized span.
+        same = None if predicted is None or observed is None else predicted == observed
+        results.append(dict(caller_size=db[caller]['size'], target_size=size,
+                            caller_tag=db[caller]['tag'], target_tag=db[src]['tag'],
+                            same_mnemonics=same, supported_sites=support[src]))
+    return dict(direct_calls=len(edges), checkable=len(checked),
+                consistent=len(checked)-len(disagreements), discrepancies=results)
+
+
 def census(a, b, records):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
@@ -239,6 +271,8 @@ def census(a, b, records):
             checks['sampled'] += 1
             checks['proposed_address_matches'] += any(x == hints[start] for x, _ in hits)
             checks['unique_at_proposed_address'] += len(hits) == 1 and hits[0][0] == hints[start]
+            checks['no_candidate'] += not hits
+            checks['unique_elsewhere'] += len(hits) == 1 and hits[0][0] != hints[start]
             matches = iter(hits)
         first = next(matches, None)
         if first is None:
@@ -253,7 +287,7 @@ def census(a, b, records):
                 if role == 'branch' and body[offset-1] == 0xe8:
                     src = start + offset + 4 + I32.unpack_from(body, offset)[0]
                     dst = dest + offset + 4 + I32.unpack_from(b.code, dest-b.start+offset)[0]
-                    edges.append((src, dst))
+                    edges.append((start, src, dst))
         groups = ['all', 'game' if r['tag'] == 'game' else 'library']
         if r.get('name_src') == 'community':
             groups.append('community')
@@ -271,9 +305,8 @@ def census(a, b, records):
     return dict(sha256=[a.digest, b.digest], text_bytes=[len(a.code), len(b.code)],
                 image_bytes=[a.size, b.size], same_image_base=a.base == b.base,
                 same_entry=a.entry == b.entry, groups=rows, function_hints=checks,
-                distinct_destinations=len(set(unique.values())), direct_calls=len(edges),
-                checkable=sum(src in unique for src, _ in edges),
-                consistent=sum(unique.get(src) == dst for src, dst in edges))
+                distinct_destinations=len(set(unique.values())),
+                **review_calls(decoder, b, edges, unique, records))
 
 
 if __name__ == '__main__':

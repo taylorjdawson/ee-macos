@@ -6,7 +6,7 @@
 
 Read [the executable report](EXE_STATIC_REVIEW.md) first. Base source and kit pins remain unchanged. This follow-up was static. No owner media, launch, game performance or peer trial was added.
 
-The next decision is whether an owner-supplied AoC EXE matches the sample. Repeat [the aggregate checks](EXE_STATIC_REVIEW.md#reproduce-the-aggregate-measurements), keep the JSON private and investigate the six direct-call discrepancies on a confirmed revision. Treat the 52 changed virtual table lengths, apparent base registry reads and map context growth as focused leads. Only 14 of 48 sampled community hints matched uniquely at the proposed address. Do not reuse base hooks or preload the third-party sample.
+The next decision is whether an owner-supplied AoC EXE matches the sample. Repeat [the aggregate checks](EXE_STATIC_REVIEW.md#reproduce-the-aggregate-measurements), keep the JSON private and confirm the [six call comparisons](EXE_STATIC_REVIEW.md#six-inconsistent-calls) on the owner revision. Four pairs matched on instruction names only, one differed and one could not be fully decoded within the base-sized window. Check the latter two first. Treat the 52 changed virtual table lengths, apparent base registry reads and map context growth as focused leads. Only 14 of 48 sampled community hints matched uniquely at the proposed address. Do not reuse base hooks or preload the third-party sample.
 
 ## Static DLL follow-up
 

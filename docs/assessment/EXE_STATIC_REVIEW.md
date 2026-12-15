@@ -20,6 +20,23 @@ Of 9,333 single candidates, 1,482 were byte-identical, 2,334 required only chang
 
 The self-comparison found all 16,443 original spans at their known addresses. Even on this control, 3,812 had multiple candidates. All 34,868 checkable control calls agreed. Among 64 [community counterpart fields](../../db/community-symbols.json), 49 describe functions, 12 patch sites and three globals. Of 48 functions in the sample, only 16 matched at the proposed address and only 14 were unique there. Treat the other leads as unresolved. Never enable hooks from a fingerprint alone.
 
+## Six inconsistent calls
+
+All six caller and target records carry the base database's game tag. For each inconsistent call, compare the location predicted by the base target's fingerprint with the location actually named by the expansion call. Decode a window at each location using the base target's byte length. Compare instruction names in order, ignoring operands. A partial decode is inconclusive. The support column counts other checked call sites that reached the predicted target.
+
+| Base caller / target bytes | AoC target comparison | Other supporting sites | Next verification |
+|---|---|---:|---|
+| 35 / 41 | Incomplete window decode | 0 | Establish both function ends first. |
+| 51 / 93 | Different instruction sequence | 0 | Recheck the caller pairing and alternate target. |
+| 45 / 35 | Same sequence, changed operands | 0 | Validate object field offsets and call destination. |
+| 41 / 97 | Same sequence, changed operands | 36 | Check the changed arithmetic operand against object layout. |
+| 85 / 35 | Same sequence, changed operand | 41 | Verify the offset against the receiver type. |
+| 450 / 57 | Same sequence, changed operands | 226 | Compare the shift constant and the alternate routine's callers. |
+
+Prioritize the first two pairs, then the third. The last three have independent support from other call sites for the *predicted* target. That leaves the specific caller pairing and any genuine change of destination unresolved. A match on instruction names alone cannot establish equivalence. The base-to-base control produces no discrepancies. In the JSON, `same_mnemonics` is null for an incomplete decode.
+
+The 48 sampled community hints break down into 14 unique matches at the proposed location, two ambiguous matches including that location, one unique candidate elsewhere and 31 with no match. All 52 changed table lengths are accounted for by 42 growing one slot, five growing two, two growing three, two shrinking one and one shrinking three. An added slot can affect later virtual calls. Check slot position and signature independently.
+
 ## Can the existing analysis pipeline work?
 
 | Static observation | Base | AoC | Engineering consequence |
@@ -66,4 +83,4 @@ Use the existing assessment venv, Python 3.12.16, Capstone package 5.0.9 and pef
 )
 ```
 
-**Decision gate.** Confirm both identities against privately owned media. For a matching revision, independently classify the six inconsistent call sites and changed virtual layouts, validate the context boundary and derive an edition-specific hook inventory. Reassess [M2](IMPLEMENTATION_PLAN.md#what-changed-after-the-dll-review) before any implementation. This review does not authorize execution of the sample.
+**Decision gate.** Confirm both identities against privately owned media. For a matching revision, confirm the six call-site classifications and inspect changed virtual layouts, validate the context boundary and derive an edition-specific hook inventory. Reassess [M2](IMPLEMENTATION_PLAN.md#what-changed-after-the-dll-review) before any implementation. This review does not authorize execution of the sample.
