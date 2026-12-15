@@ -64,7 +64,13 @@ The [static sample](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dl
 | M4 · reproducible skirmish | 56 / 181 / 517 | 41 / 133 / 364 |
 | M8 · remote play, excluding packaging | 88 / 285 / 873 | 65 / 211 / 622 |
 
-These sums describe planning scenarios. The optimistic case assumes reliable metadata recovery and a first-pass compatible backend. The pessimistic case allows repeated discovery, replay and parity failures. Re-estimate immediately if owner hashes differ, the EXE requires a new execution model, dynamic imports alter the graph, or the map context cannot be bounded. The EXE still accounts for about 77% of the base [eligible entries](ARCHITECTURE.md). Its expansion counterpart has only been inspected for selected static dependencies and references.
+These sums describe planning scenarios. The optimistic case assumes reliable metadata recovery and a first-pass compatible backend. The pessimistic case allows repeated discovery, replay and parity failures. Re-estimate immediately if owner hashes differ, the EXE requires a new execution model, dynamic imports alter the graph, or the map context cannot be bounded. The EXE still accounts for about 77% of the base [eligible entries](ARCHITECTURE.md). The [EXE review](EXE_STATIC_REVIEW.md) now covers compiler metadata, targeted paths and a large sample of ordinary functions.
+
+### After the executable and Rust reviews
+
+**Keep the DLL-adjusted estimates, with low confidence.** Similar compiler structures support the existing M2 discovery plan. The six inconsistent direct calls, changed virtual tables and shifted simulation fields justify retaining its full review allowance. The earlier M4 increment already includes fresh capture and replay. The Rust audit identifies test improvements but provides no reduction in implementation hours. No Rust port or toolchain installation is included.
+
+Spend the first part of the existing M2 EXE budget on owner-copy confirmation and static triage. Require a disposition for each of the six call discrepancies, inventory the 52 changed table lengths and classify the 48 sampled community function hints. Fail closed on an unexpected entry. Separate static triage from any later authorized translation or runtime work. Re-estimate before M3 if changed tables affect more hook families, the capture layout cannot be bounded or an unexpected sibling dependency changes the installer design.
 
 ## Milestone contracts
 
@@ -91,13 +97,13 @@ All paths are from the repository root. A gate with missing inputs is blocked. A
 ### M3 · Launch the expansion
 
 * **Needs and change.** M1 local gates and M2. Configure the second host with `kit/tools/gen_game_config.py`, `app/CMakeLists.txt`, `app/ee_main.cpp` and `kit/runtime/loader.cpp`. Separate profile, registry and assets first. Gate `app/ee_{input,sched,sort,assertions}.cpp` by validated identity. Verify `strspn` binding and `MessageBoxA` responses in `kit/runtime/`. Add a shim only for an observed gap.
-* **Pass and automate.** Fresh and warm headless boots and a visible Metal boot reach a positively identified expansion menu. Check movie skip, language, options, pointer, keyboard, audio, exit, no unexplained traps or missing calls and no base writes. Check the four language IDs against their edition, exercise both display plugins and test repeated audio sample loading. Reject a mismatched host and bundle set. Repeat base gates.
+* **Pass and automate.** Fresh and warm headless boots and a visible Metal boot reach a positively identified expansion menu. Check movie skip, language, options, pointer, keyboard, audio, exit, no unexplained traps or missing calls and no base writes. Compare startup file and registry access with and without the base sibling. Check the four language IDs against their edition, exercise both display plugins and test repeated audio sample loading. Reject a mismatched host and bundle set. Repeat base gates.
 * **Human and risk.** Approve visual/audio references and investigate the first unsupported behavior. Base hardcoded hooks could run against unrelated routines, or silently disappear in the bundle host.
 
 ### M4 · Make a skirmish reproducible
 
 * **Needs and change.** M3. Port only verified observations into `tests/menus/`, `mods/simparity/`, `windows/frida/checksum_trace.js` and `tools/simparity/`. Re-derive setup targets and map context extent in `tests/m1/harness/`, `tests/m1/replay/` and `windows/frida/rmg_capture.js`. Require same-edition stage packs and reject base packs. Compare the 2,400 and 2,442 vertex wrap cases in `kit/dx/tests/` and `kit/host/tests/`. Validate clock and x87 modes.
-* **Pass and automate.** Two seeds on two map types, at least one AI opponent, visible and headless play, selection, orders, production, resource gathering, combat and a completed match. Require a fixed-command 30-game-minute reference window with matching RNG, units and world state at aligned ticks. Compare with stock same-edition Windows, then rerun under normal clocks.
+* **Pass and automate.** Validate the candidate 1,020-byte context independently before capture. Record RNG before and after placement and retries, confirm the player resource array and compare both checksum paths. Two seeds on two map types, at least one AI opponent, visible and headless play, selection, orders, production, resource gathering, combat and a completed match. Require a fixed-command 30-game-minute reference window with matching RNG, units and world state at aligned ticks. Compare with stock same-edition Windows, then rerun under normal clocks.
 * **Human and risk.** Check AI progression and input feel. A deterministic Mac-only error can survive every repeat. Isolate the first divergent tick before expanding the matrix.
 
 ### M5 · Cover the Space Age

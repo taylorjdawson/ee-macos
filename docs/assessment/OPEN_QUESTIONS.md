@@ -2,11 +2,17 @@
 
 **Checkpoint · 2026-12-15.** Assessment branch `assessment/art-of-conquest` in [the fork](https://github.com/taylorjdawson/ee-macos). Base [136d78fdf6608c869f0621942c7dfeba144a74e4](https://github.com/maxgraf96/ee-macos/commit/136d78fdf6608c869f0621942c7dfeba144a74e4), kit [052ca9fe059f7f8b93b7a52df6e5d800a09045c3](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). No game integration or Rust changes. M0 is partial. Read [the measurement record](PERFORMANCE_BASELINE.md) before repeating any work.
 
+## Parallel investigation checkpoint
+
+Read [the executable report](EXE_STATIC_REVIEW.md) and [Rust audit](RUST_MODERNIZATION.md#independent-rust-rts-audit) first. Base source and kit pins remain unchanged. Both reviews were static. An independent floating-point calculation reproduced the Rust timing sensitivity. No owner media, launch, game performance or peer trial was added. The Rust checkout is pinned in the report and has no local changes. Cargo and rustc were absent.
+
+The next decision is whether an owner-supplied AoC EXE matches the sample. Repeat [the aggregate checks](EXE_STATIC_REVIEW.md#reproduce-the-aggregate-measurements), keep the JSON private and investigate the six direct-call discrepancies on a confirmed revision. Treat the 52 changed virtual table lengths, apparent base registry reads and map context growth as focused leads. Only 14 of 48 sampled community hints matched uniquely at the proposed address. Do not reuse base hooks or preload the third-party sample.
+
 ## Static DLL follow-up
 
 Seven independent DLL reviews and a common [repeatable census](AOC_FEASIBILITY.md#reproduce-the-static-census) used a third-party sample as data only. No payload was run. Base pins matched. Expansion authenticity and rights remain unverified. Do not use that sample for launch, source generation, trusted pins or distribution. The [revised effort model](IMPLEMENTATION_PLAN.md#what-changed-after-the-dll-review) includes the six changed code DLLs, a larger language image and fresh map fixtures. M0 and the game performance baseline are unchanged.
 
-On an owner copy, repeat the census, compare digests, check the four missing base-engine symbols, review `strspn` coverage, then investigate the expansion EXE's function boundaries and map context. If a digest differs, revisit the affected findings. The census cannot validate call targets, gameplay or networking.
+On an owner copy, repeat the census, compare digests, check the four missing base-engine symbols, review `strspn` coverage, then verify the candidate EXE boundaries and map context independently. If a digest differs, revisit the affected findings. The census cannot validate call targets, gameplay or networking.
 
 ## One missing input for the next local session
 

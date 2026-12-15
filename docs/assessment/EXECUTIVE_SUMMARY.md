@@ -1,6 +1,6 @@
 # Should ee-macos add The Art of Conquest?
 
-**Proceed with a small feasibility trial. Defer a release commitment.** The existing translator, runtime and test tools make an expansion port plausible. The expansion EXE needs four functions missing from the base engine. Map generation and space terrain show the largest structural changes in the DLLs. The EXE itself remains the largest uncertainty. For someone who wants two Macs to play together, the fastest useful experiment is a base-game match on the same two machines, followed by a remote test on different networks.
+**Proceed with a small feasibility trial. Defer a release commitment.** The existing translator, runtime and test tools make an expansion port plausible. The expansion EXE needs four functions missing from the base engine. Map generation and space terrain show the largest structural changes in the DLLs. The [EXE comparison](EXE_STATIC_REVIEW.md) supports trying the existing analysis tools. Coverage of changed game logic remains the largest uncertainty. For someone who wants two Macs to play together, the fastest useful experiment is a base-game match on the same two machines, followed by a remote test on different networks.
 
 ## Decision in numbers
 
@@ -12,6 +12,11 @@
 | Is this just an installer change? | **No.** The importer excludes AoC. The host embeds module identities, hashes and layout. The base EXE contributes 36,887 of 47,980 eligible entries. There are only 64 expansion counterpart fields in the community metadata and no expansion function database. Of eight paired DLLs in one third-party sample, only `sxlrt233.dll` matched. Six code DLLs and one resource DLL changed. No game or installer code from the sample ran. Verify the sample findings against the owner copy. |
 | What should the first session cost? | **4–8 human and 4–12 agent hours** once files are available. Aim for a strict base boot, a required menu frame and confirmation of the [static DLL comparison](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dlls) against owned files. Stop to re-estimate if the evidence is incomplete. |
 | What could the full project cost? | Low-confidence middle case through remote play **211 human and 285 agent hours**. Through contribution readiness **249 human and 333 agent hours**, with optimistic to pessimistic scenarios of 77–730 human and 102–1,017 agent hours. Work can overlap. These are planning scenarios, not elapsed times or a guarantee. |
+
+## What the parallel investigations changed
+
+* **AoC.** Of 16,443 sampled base functions, zero retained identical bytes at the old address. Single structural candidates cover 38.6% of sampled game bytes versus 78.7% of library bytes. Map capture, player resource tracking and checksum probes need fresh validation. The estimates already budget these activities. The static evidence gives no basis to shorten the multiplayer trials.
+* **Rust.** The [independent audit](RUST_MODERNIZATION.md#independent-rust-rts-audit) found useful headless tests and worker patterns. A reproducible timing sensitivity and incomplete state hashes limit what those tests establish about lockstep. Apple Silicon support remains unverified. Keep Rust off the AoC critical path.
 
 ## Proposed implementation boundary
 
@@ -29,10 +34,10 @@ A supporting constraint is permission to analyze and distribute the resulting wo
 
 * [Resume and setup](OPEN_QUESTIONS.md) records the exact missing input, commands, upstream activity, unresolved decisions and local tool locations.
 * [Architecture](ARCHITECTURE.md) traces the developer, headless and player pipelines, dependency graph and boundaries.
-* [Expansion feasibility](AOC_FEASIBILITY.md) provides measured metadata, a local inventory procedure and explicit decision gates.
+* [Expansion feasibility](AOC_FEASIBILITY.md) and the [EXE review](EXE_STATIC_REVIEW.md) cover measured metadata, the two static comparisons and decision gates.
 * [Automated testing](AUTOMATED_TESTING.md) maps available tools to evidence, permissions and remaining harness work.
 * [Performance baseline](PERFORMANCE_BASELINE.md) records the actual runs, failures, conditions and remaining measurements.
 * [Implementation plan](IMPLEMENTATION_PLAN.md) specifies M0–M10, dependencies and effort scenarios.
 * [Rust modernization](RUST_MODERNIZATION.md) evaluates optional work after compatibility.
 
-Assessed [ee-macos 136d78f](https://github.com/maxgraf96/ee-macos/tree/136d78fdf6608c869f0621942c7dfeba144a74e4) with [kit 052ca9f](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). This branch contains documentation, agent instructions and a read-only static comparison script. No upstream change or pull request was made.
+Assessed [ee-macos 136d78f](https://github.com/maxgraf96/ee-macos/tree/136d78fdf6608c869f0621942c7dfeba144a74e4) with [kit 052ca9f](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). This branch contains documentation, agent instructions and two read-only static comparison scripts. No upstream change or pull request was made.

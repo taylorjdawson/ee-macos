@@ -2,7 +2,13 @@
 
 **Verdict.** Start with the existing headless test runner. It already drives the game's own input path and captures its frames. A small supervisor can make repeated local tests useful before any expansion code exists. Budget separate sessions for a visible Metal window, an independent Windows reference and two physical Macs.
 
-This is a source review of `136d78f` with kit `052ca9f`. **Only the [measurement log](PERFORMANCE_BASELINE.md) records what actually ran on this Mac.** Commands below are recipes for the base game. An expansion build needs its own verified addresses, scripts, probes and expected results.
+This is a source review of `136d78f` with kit `052ca9f`. The [measurement log](PERFORMANCE_BASELINE.md) records actual base build and test runs on this Mac. Commands below are recipes for the base game. An expansion build needs its own verified addresses, scripts, probes and expected results.
+
+## Additional gates from the parallel reviews
+
+* [AoC evidence](EXE_STATIC_REVIEW.md) points to moved checksum and resource probes, a larger map context and a conditional RNG draw. Version the capture schema by edition and digest. Reject an unknown field layout before any capture. Require coverage before and after placement, retries, save/load and host/client checksum windows.
+* [Rust audit](RUST_MODERNIZATION.md#testing-evidence) found examples of early returns on missing fixtures and a smoke filter accepting no scenarios. Record requested, selected, started, skipped and completed counts. Fail a required skip, stale screenshot, empty overlap or incomplete state stream. Run a negative control with a removed fixture.
+* Test timing independently from simulation. Feed the same command stream under different presentation rates and scheduling delays. Check every aligned tick and the continuation after restoring a save. Keep wall-clock timing diagnostics separate from the game's native tick and RNG semantics.
 
 ## Capability and evidence map
 
