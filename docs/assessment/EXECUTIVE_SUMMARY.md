@@ -1,6 +1,6 @@
 # Should ee-macos add The Art of Conquest?
 
-**Proceed with a small feasibility trial. Defer a release commitment.** The existing translator, runtime and test tools make an expansion port plausible. The unknown is how much of the expansion executable and its dependencies need independent mapping and correction. For someone who wants two Macs to play together, the fastest useful experiment is a base-game match on the same two machines, followed by a remote test on different networks.
+**Proceed with a small feasibility trial. Defer a release commitment.** The existing translator, runtime and test tools make an expansion port plausible. The expansion EXE needs four functions missing from the base engine. Map generation and space terrain show the largest structural changes in the DLLs. The EXE itself remains the largest uncertainty. For someone who wants two Macs to play together, the fastest useful experiment is a base-game match on the same two machines, followed by a remote test on different networks.
 
 ## Decision in numbers
 
@@ -9,9 +9,9 @@
 | Can this Mac build useful code now? | **Yes.** The arm64 player host built from source in 59.29 s. The packaged launcher ran in status mode. The host contains no translation. |
 | Can it play either edition yet? | **Unverified.** No usable owner installation was located. The playable app and headless boot attempts stopped at missing generation prerequisites. Game FPS, startup, save/load and multiplayer were not measured. |
 | Can an agent do useful testing? | **Yes.** 649 portable tests passed and 14 skipped. Both native configurations passed 41 selected CTest entries each with real app and volume scans restricted. Some internal checks skipped. A synthetic Metal test produced 23 reference/GPU image pairs. A deliberately empty LAN capture exposed a false success. |
-| Is this just an installer change? | **No.** The importer excludes AoC. The host embeds module identities, hashes and layout. The base EXE contributes 36,887 of 47,980 eligible entries. There are only 64 expansion counterpart fields in the community metadata and no expansion function database. DLL identity is unknown. |
-| What should the first session cost? | **4–8 human and 4–12 agent hours** once files are available. Aim for a strict base boot, a required menu frame and the first private module and resource comparison. Stop to re-estimate if the evidence is incomplete. |
-| What could the full project cost? | Low-confidence middle case through remote play **175 human and 233 agent hours**. Through contribution readiness **213 human and 281 agent hours**, with optimistic to pessimistic scenarios of 63–660 human and 82–920 agent hours. Work can overlap. These are planning scenarios, not elapsed times or a guarantee. |
+| Is this just an installer change? | **No.** The importer excludes AoC. The host embeds module identities, hashes and layout. The base EXE contributes 36,887 of 47,980 eligible entries. There are only 64 expansion counterpart fields in the community metadata and no expansion function database. Of eight paired DLLs in one third-party sample, only `sxlrt233.dll` matched. Six code DLLs and one resource DLL changed. No game or installer code from the sample ran. Verify the sample findings against the owner copy. |
+| What should the first session cost? | **4–8 human and 4–12 agent hours** once files are available. Aim for a strict base boot, a required menu frame and confirmation of the [static DLL comparison](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dlls) against owned files. Stop to re-estimate if the evidence is incomplete. |
+| What could the full project cost? | Low-confidence middle case through remote play **211 human and 285 agent hours**. Through contribution readiness **249 human and 333 agent hours**, with optimistic to pessimistic scenarios of 77–730 human and 102–1,017 agent hours. Work can overlap. These are planning scenarios, not elapsed times or a guarantee. |
 
 ## Proposed implementation boundary
 
@@ -19,7 +19,7 @@ Build the same host sources twice with separate game configurations, verified me
 
 Three risks determine the next investment.
 
-1. **Executable coverage.** Compare owned program images, runtime imports, resource search and settings, then regenerate and validate metadata for changed modules. Unknown control flow or incompatible guest memory layouts can dominate the project even if the engine DLL matches.
+1. **Executable coverage.** Compare owned program images, runtime imports, resource search and settings, then regenerate and validate metadata for changed modules. Unknown control flow or incompatible guest memory layouts can dominate the project despite widespread structural matches in the engine.
 2. **Simulation correctness.** Re-identify every address-dependent probe. Compare stock reference behavior across generation, skirmish, Space Age, autosave and reload. Positive evidence matters because the current tools can accept partial or empty comparisons.
 3. **Real peer agreement.** Neither local scripts nor the upstream Windows sessions establish two-Mac play. Verify lobby broadcast, both host roles, commands and overlapping world checksums on LAN first and on ZeroTier second. Retain independent local traces.
 
@@ -35,4 +35,4 @@ A supporting constraint is permission to analyze and distribute the resulting wo
 * [Implementation plan](IMPLEMENTATION_PLAN.md) specifies M0–M10, dependencies and effort scenarios.
 * [Rust modernization](RUST_MODERNIZATION.md) evaluates optional work after compatibility.
 
-Assessed [ee-macos 136d78f](https://github.com/maxgraf96/ee-macos/tree/136d78fdf6608c869f0621942c7dfeba144a74e4) with [kit 052ca9f](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). This branch contains documentation and agent instructions only. No upstream change or pull request was made.
+Assessed [ee-macos 136d78f](https://github.com/maxgraf96/ee-macos/tree/136d78fdf6608c869f0621942c7dfeba144a74e4) with [kit 052ca9f](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). This branch contains documentation, agent instructions and a read-only static comparison script. No upstream change or pull request was made.

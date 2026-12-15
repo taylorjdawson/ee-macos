@@ -2,6 +2,12 @@
 
 **Checkpoint · 2026-12-15.** Assessment branch `assessment/art-of-conquest` in [the fork](https://github.com/taylorjdawson/ee-macos). Base [136d78fdf6608c869f0621942c7dfeba144a74e4](https://github.com/maxgraf96/ee-macos/commit/136d78fdf6608c869f0621942c7dfeba144a74e4), kit [052ca9fe059f7f8b93b7a52df6e5d800a09045c3](https://github.com/maxgraf96/recomp-kit/tree/052ca9fe059f7f8b93b7a52df6e5d800a09045c3). No game integration or Rust changes. M0 is partial. Read [the measurement record](PERFORMANCE_BASELINE.md) before repeating any work.
 
+## Static DLL follow-up
+
+Seven independent DLL reviews and a common [repeatable census](AOC_FEASIBILITY.md#reproduce-the-static-census) used a third-party sample as data only. No payload was run. Base pins matched. Expansion authenticity and rights remain unverified. Do not use that sample for launch, source generation, trusted pins or distribution. The [revised effort model](IMPLEMENTATION_PLAN.md#what-changed-after-the-dll-review) includes the six changed code DLLs, a larger language image and fresh map fixtures. M0 and the game performance baseline are unchanged.
+
+On an owner copy, repeat the census, compare digests, check the four missing base-engine symbols, review `strspn` coverage, then investigate the expansion EXE's function boundaries and map context. If a digest differs, revisit the affected findings. The census cannot validate call targets, gameplay or networking.
+
 ## One missing input for the next local session
 
 Provide only a **local path** to the owner's English Windows [Empire Earth Gold Edition](https://www.gog.com/en/game/empire_earth_gold_edition) offline backup installer, with any numbered `.bin` files beside it. Check the [GOG account library](https://www.gog.com/account) before considering another purchase. In the game entry choose **Download offline backup game installers → Windows → English**. Upstream tested `setup_empire_earth_gold_2.0.0.2974_gog_v3_(78415).exe`. A different filename merits checking the actual contents. See [install guide](../INSTALL.md) and [current README](../../README.md). No need to run the Windows executable. The old CD and Steam builds are outside this port's supported hash set.
@@ -87,7 +93,7 @@ The toolchain is usable for the tested synthetic cases. The release ZIP is not t
 | Priority | Open question | Evidence that resolves it |
 |---|---|---|
 | P0 | Which Gold revision and which rights apply? | Local installer and product hashes, language, publisher terms and scope of allowed analysis and sharing. |
-| P0 | How many modules and resources can be shared? | Full relative file and PE diff, load events, dynamic imports, registry names, sibling path access and Windows reference captures. |
+| P0 | Does the owner copy also share only one DLL, and which assets are required across roots? | Full relative file and PE diff, load events, dynamic imports, registry names, sibling path access and Windows reference captures. |
 | P0 | Can the base build and player host both activate their fixes? | Positive key and sort hook logs and `RECOMP_EE_SORT_SELFTEST=1` in a disposable local match on each path. Confirm no source writes. |
 | P1 | How can correctness be established without a Windows reference? | Obtain authorized stock reference runs. Until then, distinguish Mac repeatability and paired agreement from fidelity. |
 | P1 | Will two Macs see each other over both networks? | Physical LAN control and an authorized virtual LAN trial with independent local traces, verified routes, checksum coverage and roles reversed. |

@@ -1,6 +1,6 @@
 # Engineering plan for two Apple Silicon players
 
-**Decision requested after the first experiment.** Time-box the first session to 4–8 human hours and 4–12 agent hours once the owner has the installation. Include the remaining base preflight, a strict boot with a required frame, and a read-only report for both products. Stop there to reassess. These hours are part of M0–M2 below. The first experiment does not require a new launcher, a Rust toolchain or a commitment to release.
+**Decision requested after the first experiment.** Time-box the first session to 4–8 human hours and 4–12 agent hours once the owner has the installation. Include the remaining base preflight, a strict base boot with a required frame, and a rerun of the [static census](AOC_FEASIBILITY.md#reproduce-the-static-census) against the owner copy. Confirm the four engine dependencies and compare the exact module hashes before attempting translation. Stop there to reassess. These hours are part of M0–M2 below. The first experiment does not require a new launcher, a Rust toolchain or a commitment to release.
 
 ## Order of work
 
@@ -35,18 +35,36 @@ The critical path is verified installation → changed module metadata and stric
 |---|---:|---:|---|---|
 | M0 | 1 / 3 / 8 | 1 / 3 / 8 | High for tooling, medium overall | Exact installer and local permissions |
 | M1 | 5 / 14 / 36 | 4 / 10 / 26 | Medium | Stable scenario and two peer controls |
-| M2 | 10 / 34 / 100 | 8 / 24 / 70 | Low | Changed DLLs, code discovery and indirect control flow |
-| M3 | 12 / 48 / 160 | 8 / 36 / 110 | Low | Translation holes and new runtime semantics |
-| M4 | 12 / 42 / 144 | 8 / 32 / 100 | Low | First divergent tick and reference quality |
-| M5 | 8 / 28 / 96 | 6 / 20 / 70 | Low | Expansion-only scene and unit behavior |
+| M2 | 20 / 56 / 144 | 14 / 40 / 96 | Low | EXE, six changed code DLLs, virtual dispatch and coverage |
+| M3 | 14 / 54 / 165 | 10 / 40 / 116 | Low | Translation holes, resource extent and both display plugins |
+| M4 | 16 / 54 / 164 | 12 / 40 / 118 | Low | Map context, reference packs and first divergent tick |
+| M5 | 12 / 40 / 124 | 8 / 28 / 90 | Low | Space terrain, rendering and simulation |
 | M6 | 6 / 20 / 72 | 4 / 16 / 52 | Low | Save timing and AI after restore |
 | M7 | 10 / 32 / 112 | 8 / 24 / 80 | Low | Network instrumentation and lockstep |
 | M8 | 4 / 12 / 48 | 4 / 10 / 36 | Medium-low | Adapter, route and broadcast behavior |
 | M9 | 8 / 26 / 80 | 6 / 18 / 56 | Medium | Two host configurations and atomic updates |
 | M10 | 6 / 22 / 64 | 6 / 20 / 52 | Medium-low | Packaged regressions, reviews and reruns |
-| **Total** | **82 / 281 / 920** | **63 / 213 / 660** | **Low** | Re-estimate after M2, M4 and M7 |
+| **Total** | **102 / 333 / 1,017** | **77 / 249 / 730** | **Low** | Re-estimate after M2, M4 and M7 |
 
-Through M2 the scenarios sum to 16/51/144 agent and 13/37/104 human hours. Through M8, excluding packaging and release, they sum to 68/233/776 agent and 51/175/552 human hours. Treat sums as planning scenarios, not statistical intervals. The middle case budgets a few review cycles for each distinct unknown. For example, M2's 24 human hours allow about 4 for inventory and licensing triage, 12 for changed-image boundary and relocation review, and 8 for translation reports and reference checks. M3 and M4 each assume several independent failures requiring paired captures and retests. More changed DLLs, unmodeled CPU semantics or unreliable reference hooks should trigger a new estimate immediately. The base EXE's share of the [catalog](ARCHITECTURE.md) explains the emphasis on M2–M4.
+### What changed after the DLL review
+
+The [static sample](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dlls) narrows the scope without proving a working translation. Total remaining work rises from **213 to 249 human hours** and **281 to 333 agent hours** in the middle case. The changes below are included in the milestone totals. Each is an allowance for specific review and test cycles. No byte-match percentage was converted to hours.
+
+| Phase | Change, human / agent hours | Middle-case allocation and reason |
+|---|---:|---|
+| M2 | +16 / +22 | Of 40 human and 56 agent hours, allow 4/4 for owner confirmation and mapping, 16/24 for the EXE, 10/14 for engine and map entry recovery, 6/8 for four other code plugins and resource bounds, 4/6 for repeatability and strict diagnostics. Six code DLLs require independent metadata. Engine exports and ordinals moved extensively. |
+| M3 | +4 / +6 | Allow one further cycle for image sizes, string probes, CRT binding and paired display startup checks. Count common display work once. Retain the existing audio and rendering backends unless a failing case demonstrates a gap. |
+| M4 | +8 / +12 | Budget a fresh context capture and replay comparison on Windows and Mac. Tiny exported wrappers conceal large changes in private map workers. Validate both vertex capacities and scene transitions as part of the existing graphics tests. |
+| M5 | +8 / +12 | Budget a separate space-map fixture and a terrain/rendering divergence investigation. Three new engine dependencies directly affect space tiles. |
+| M6–M10 | 0 / 0 | Transport and mixer similarities reduce the case for new backends. The prior plan already assumed backend reuse. Save formats, simulation, peer agreement, packaging and remote discovery still need their full trials. |
+
+| Through milestone | Agent hours O/R/P | Human hours O/R/P |
+|---|---:|---:|
+| M2 · translation decision | 26 / 73 / 188 | 19 / 53 / 130 |
+| M4 · reproducible skirmish | 56 / 181 / 517 | 41 / 133 / 364 |
+| M8 · remote play, excluding packaging | 88 / 285 / 873 | 65 / 211 / 622 |
+
+These sums describe planning scenarios. The optimistic case assumes reliable metadata recovery and a first-pass compatible backend. The pessimistic case allows repeated discovery, replay and parity failures. Re-estimate immediately if owner hashes differ, the EXE requires a new execution model, dynamic imports alter the graph, or the map context cannot be bounded. The EXE still accounts for about 77% of the base [eligible entries](ARCHITECTURE.md). Its expansion counterpart has only been inspected for selected static dependencies and references.
 
 ## Milestone contracts
 
@@ -66,26 +84,26 @@ All paths are from the repository root. A gate with missing inputs is blocked. A
 
 ### M2 · Determine the cost of translation
 
-* **Needs and change.** Both clean sibling trees for inventory. M0 before qualifying the translation. Use `tools/peinfo.py`, `tools/ghidra/{common,regen}.py`, `tools/inputs/{sidecar,export}.py`, `db/` and `kit/tools/recomp/translate.py`. Start with an ignored, separate game directory and an explicit map from product and hash to module, metadata and load base. Preserve existing base paths.
-* **Pass and automate.** Produce the [comparison](AOC_FEASIBILITY.md), account for every changed or missing module and resource dependency, confirm entry, arena and relocations, reproduce new input digests twice, translate all required modules and attempt a strict attach through the first known guest checkpoint. Record unsupported calls, exceptions and unresolved reachable edges. Each residual problem needs a bounded repro and owner before continuing.
+* **Needs and change.** Both clean sibling trees for inventory. M0 before qualifying the translation. Use `tools/peinfo.py`, `tools/ghidra/{common,regen}.py`, `tools/inputs/{sidecar,export}.py`, `db/` and `kit/tools/recomp/translate.py`. Start with an ignored, separate game directory and an explicit map from product and hash to module, metadata and load base. Preserve existing base paths. Split M2 into parallel EXE discovery, engine and map analysis, and plugin metadata work after owner confirmation. Share a reviewed module map before integrating them.
+* **Pass and automate.** Produce the [comparison](AOC_FEASIBILITY.md), account for every changed or missing module and resource dependency, confirm entry, arena and relocations, resolve all four expansion-only EXE imports against the new engine, check the inferred `GEModel` slot change, reject a swapped base engine, reproduce new input digests twice, translate all required modules and attempt a strict attach through the first known guest checkpoint. Record unsupported calls, exceptions and unresolved reachable edges. Each residual problem needs a bounded repro and owner before continuing.
 * **Human and risk.** Review applicable terms, classification of code and data, dynamic loads, exception targets and Windows evidence. Stop and reconsider if there is no legitimate supported path, widespread missing coverage or a new execution model. Keep generated output private.
 
 ### M3 · Launch the expansion
 
-* **Needs and change.** M1 local gates and M2. Configure the second host with `kit/tools/gen_game_config.py`, `app/CMakeLists.txt`, `app/ee_main.cpp` and `kit/runtime/loader.cpp`. Separate profile, registry and assets first. Gate `app/ee_{input,sched,sort,assertions}.cpp` by validated identity. Add a shim only for an observed gap.
-* **Pass and automate.** Fresh and warm headless boots and a visible Metal boot reach a positively identified expansion menu. Check movie skip, language, options, pointer, keyboard, audio, exit, no unexplained traps or missing calls and no base writes. Reject a mismatched host and bundle set. Repeat base gates.
+* **Needs and change.** M1 local gates and M2. Configure the second host with `kit/tools/gen_game_config.py`, `app/CMakeLists.txt`, `app/ee_main.cpp` and `kit/runtime/loader.cpp`. Separate profile, registry and assets first. Gate `app/ee_{input,sched,sort,assertions}.cpp` by validated identity. Verify `strspn` binding and `MessageBoxA` responses in `kit/runtime/`. Add a shim only for an observed gap.
+* **Pass and automate.** Fresh and warm headless boots and a visible Metal boot reach a positively identified expansion menu. Check movie skip, language, options, pointer, keyboard, audio, exit, no unexplained traps or missing calls and no base writes. Check the four language IDs against their edition, exercise both display plugins and test repeated audio sample loading. Reject a mismatched host and bundle set. Repeat base gates.
 * **Human and risk.** Approve visual/audio references and investigate the first unsupported behavior. Base hardcoded hooks could run against unrelated routines, or silently disappear in the bundle host.
 
 ### M4 · Make a skirmish reproducible
 
-* **Needs and change.** M3. Port only verified observations into `tests/menus/`, `mods/simparity/`, `windows/frida/checksum_trace.js` and `tools/simparity/`. Adapt `tests/m1/replay/` if the random-map interface differs. Validate clock and x87 modes.
+* **Needs and change.** M3. Port only verified observations into `tests/menus/`, `mods/simparity/`, `windows/frida/checksum_trace.js` and `tools/simparity/`. Re-derive setup targets and map context extent in `tests/m1/harness/`, `tests/m1/replay/` and `windows/frida/rmg_capture.js`. Require same-edition stage packs and reject base packs. Compare the 2,400 and 2,442 vertex wrap cases in `kit/dx/tests/` and `kit/host/tests/`. Validate clock and x87 modes.
 * **Pass and automate.** Two seeds on two map types, at least one AI opponent, visible and headless play, selection, orders, production, resource gathering, combat and a completed match. Require a fixed-command 30-game-minute reference window with matching RNG, units and world state at aligned ticks. Compare with stock same-edition Windows, then rerun under normal clocks.
 * **Human and risk.** Check AI progression and input feel. A deterministic Mac-only error can survive every repeat. Isolate the first divergent tick before expanding the matrix.
 
 ### M5 · Cover the Space Age
 
 * **Needs and change.** M4 and private late-game fixtures. Extend `tests/menus/` and `mods/perfprobe/`. Trace resource opens and compare `kit/dx/` and `kit/host/d3d7_render.cpp` against reference scenes before changing shared graphics code.
-* **Pass and automate.** Start in the era and transition into it from the previous era. Exercise expansion-specific construction, movement, combat, technology, terrain, audio and AI. Require visible evidence, valid orders, matching post-transition state, no missing assets and measured memory headroom at higher populations.
+* **Pass and automate.** Compare a fixed-seed space map with a terrestrial control, including tile flags, cliff boundaries, movement and visible water. Start in the era and transition into it from the previous era. Exercise expansion-specific construction, movement, combat, technology, terrain, audio and AI. Require visible evidence, valid orders, matching post-transition state, no missing assets and measured memory headroom at higher populations.
 * **Human and risk.** Confirm correct map rules, new visuals and effects. A menu label cannot establish playable new mechanics. Escalate allocation or rendering failures with the smallest reproducer.
 
 ### M6 · Isolate persistence and verify resumed play
@@ -96,7 +114,7 @@ All paths are from the repository root. A gate with missing inputs is blocked. A
 
 ### M7 · Prove two-Mac LAN play
 
-* **Needs and change.** M5, M6 and base LAN control. Extend `tools/lan/{eelan,mac_session}.py`, `tools/lan/scripts/`, `mods/simparity/` and `tests/lobby/` with calibrated peer orchestration. Keep guest protocol intact. Inspect `kit/runtime/{winsock,net_adapters}.cpp` only for demonstrated differences.
+* **Needs and change.** M5, M6 and base LAN control. Extend `tools/lan/{eelan,mac_session}.py`, `tools/lan/scripts/`, `mods/simparity/` and `tests/lobby/` with calibrated peer orchestration. Qualify the new engine and TCP translations with `tests/lan/plugin/tcp_plugin_harness.cpp` before peer trials. Keep guest protocol intact. Inspect `kit/runtime/{winsock,net_adapters}.cpp` only for demonstrated differences.
 * **Pass and automate.** Two independently built matching copies on a physical LAN, each Mac hosting once. Verify discovery, ready, load, commands from both peers, pause/resume, multiple autosaves, late gameplay, orderly exit and rematch. Require ≥30 game minutes each way, full expected checksum coverage on both peers, zero mismatches or unexplained removals and correct mismatch handling. Rerun without intrusive probes.
 * **Human and risk.** Provision both machines, approve Local Network requests and confirm actual play. Distinguish capture gaps, authorization, timing and data disagreement. A single-Mac loopback test is insufficient.
 
