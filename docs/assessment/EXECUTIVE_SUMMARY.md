@@ -13,10 +13,10 @@
 | What should the first session cost? | **4–8 human and 4–12 agent hours** once files are available. Aim for a strict base boot, a required menu frame and confirmation of the [static DLL comparison](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dlls) against owned files. Stop to re-estimate if the evidence is incomplete. |
 | What could the full project cost? | Low-confidence middle case through remote play **211 human and 285 agent hours**. Through contribution readiness **249 human and 333 agent hours**, with optimistic to pessimistic scenarios of 77–730 human and 102–1,017 agent hours. Work can overlap. These are planning scenarios, not elapsed times or a guarantee. |
 
-## What the parallel investigations changed
+## Implications for AoC
 
 * **AoC.** Of 16,443 sampled base functions, zero retained identical bytes at the old address. Single structural candidates cover 38.6% of sampled game bytes versus 78.7% of library bytes. Map capture, player resource tracking and checksum probes need fresh validation. The estimates already budget these activities. The static evidence gives no basis to shorten the multiplayer trials.
-* **Rust.** The [independent audit](RUST_MODERNIZATION.md#independent-rust-rts-audit) found useful headless tests and worker patterns. A reproducible timing sensitivity and incomplete state hashes limit what those tests establish about lockstep. Apple Silicon support remains unverified. Keep Rust off the AoC critical path.
+* **Rust.** Keep Rust off the AoC critical path. The [modernization assessment](RUST_MODERNIZATION.md#lessons-for-empire-earth) prioritizes offline diagnostics and trace completeness.
 
 ## Proposed implementation boundary
 

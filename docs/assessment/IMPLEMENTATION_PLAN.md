@@ -66,9 +66,9 @@ The [static sample](AOC_FEASIBILITY.md#static-comparison-of-the-seven-changed-dl
 
 These sums describe planning scenarios. The optimistic case assumes reliable metadata recovery and a first-pass compatible backend. The pessimistic case allows repeated discovery, replay and parity failures. Re-estimate immediately if owner hashes differ, the EXE requires a new execution model, dynamic imports alter the graph, or the map context cannot be bounded. The EXE still accounts for about 77% of the base [eligible entries](ARCHITECTURE.md). The [EXE review](EXE_STATIC_REVIEW.md) now covers compiler metadata, targeted paths and a large sample of ordinary functions.
 
-### After the executable and Rust reviews
+### After the executable review
 
-**Keep the DLL-adjusted estimates, with low confidence.** Similar compiler structures support the existing M2 discovery plan. The six inconsistent direct calls, changed virtual tables and shifted simulation fields justify retaining its full review allowance. The earlier M4 increment already includes fresh capture and replay. The Rust audit identifies test improvements but provides no reduction in implementation hours. No Rust port or toolchain installation is included.
+**Keep the DLL-adjusted estimates, with low confidence.** Similar compiler structures support the existing M2 discovery plan. The six inconsistent direct calls, changed virtual tables and shifted simulation fields justify retaining its full review allowance. The earlier M4 increment already includes fresh capture and replay. Optional Rust tooling remains outside this estimate.
 
 Spend the first part of the existing M2 EXE budget on owner-copy confirmation and static triage. Require a disposition for each of the six call discrepancies, inventory the 52 changed table lengths and classify the 48 sampled community function hints. Fail closed on an unexpected entry. Separate static triage from any later authorized translation or runtime work. Re-estimate before M3 if changed tables affect more hook families, the capture layout cannot be bounded or an unexpected sibling dependency changes the installer design.
 
